@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Todo } from './types';
+import type { Todo } from './types';
 import './TodoList.css';
 
 const TodoList: React.FC = () => {
@@ -22,7 +22,7 @@ const TodoList: React.FC = () => {
   // 切换Todo项的完成状态
   const toggleTodo = (id: number) => {
     setTodos(
-      todos.map(todo => 
+      todos.map(todo =>
         todo.id === id ? { ...todo, completed: !todo.completed } : todo
       )
     );
@@ -43,7 +43,7 @@ const TodoList: React.FC = () => {
   return (
     <div className="todo-container">
       <h1>Todo List</h1>
-      
+
       <div className="todo-input">
         <input
           type="text"
@@ -54,7 +54,7 @@ const TodoList: React.FC = () => {
         />
         <button onClick={addTodo}>添加</button>
       </div>
-      
+
       <ul className="todo-list">
         {todos.length === 0 ? (
           <li className="empty-message">暂无任务，请添加新任务</li>
@@ -67,7 +67,7 @@ const TodoList: React.FC = () => {
                 onChange={() => toggleTodo(todo.id)}
               />
               <span className="todo-text">{todo.text}</span>
-              <button 
+              <button
                 className="delete-btn"
                 onClick={() => deleteTodo(todo.id)}
               >
@@ -77,7 +77,7 @@ const TodoList: React.FC = () => {
           ))
         )}
       </ul>
-      
+
       <div className="todo-stats">
         <span>总计: {todos.length}</span>
         <span>已完成: {todos.filter(todo => todo.completed).length}</span>
